@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Galería de Peluches</title>
+</head>
+<body>
+    <h1>🐻 Galería de Peluches 🐰</h1>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Subir</button>
+    </form>
+
+    <h2>Imágenes:</h2>
+    {% for img in images %}
+        <div>
+            <img src="{{ url_for('uploaded_file', filename=img) }}" width="200">
+        </div>
+    {% endfor %}
+
+    <h2>📱 QR para compartir</h2>
+    <img src="/qr" width="200">
+</body>
+</html>
